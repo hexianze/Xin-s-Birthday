@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Xin 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --accent: #ffb347;
+      --accent-soft: rgba(255, 179, 71, 0.22);
+      --text-main: #f5f5f5;
+      --text-sub: #9ca3af;
+      --radius-xl: 22px;
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.45);
+      --font-main: system-ui,-apple-system,BlinkMacSystemFont,"SF Pro","Helvetica Neue",sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #111827 0, #020817 52%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 12px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 880px;
+      margin: auto;
+    }
+
+    .card {
+      background: linear-gradient(to bottom right,
+        rgba(255,255,255,0.04),
+        rgba(15,23,42,0.92));
+      border-radius: 28px;
+      padding: 26px 22px 110px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(148,163,253,0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at top left, var(--accent-soft), transparent 55%),
+        radial-gradient(circle at top right, rgba(129,140,248,0.16), transparent 55%),
+        radial-gradient(circle at bottom, rgba(56,189,248,0.1), transparent 55%);
+      opacity: 0.55;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,253,0.32);
+      font-size: 11px;
+      color: var(--accent);
+      width: fit-content;
+    }
+
+    .badge span.icon {
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 .name {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-sub);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+      gap: 16px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 20px 16px 150px; }
+      .grid { grid-template-columns: 1fr; }
+      .cake-candle {
+        bottom: 6px;
+        height: 42px;
+      }
+      .cake-flame {
+        top: -14px;
+        height: 18px;
+      }
+    }
+
+    .section {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 12px 11px 11px;
+      border: 1px solid rgba(148,163,253,0.16);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .list span.bullet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #fed7aa, #fb7185);
+      font-size: 10px;
+      color: #020817;
+    }
+
+    .tagline {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 5px;
+    }
+
+    .quote {
+      font-size: 11px;
+      color: var(--accent);
+      font-style: italic;
+      border-left: 2px solid rgba(248,250,252,0.12);
+      padding-left: 8px;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 12px;
+      font-size: 10px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,253,0.25);
+      font-size: 9px;
+      color: var(--accent);
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .cake-candle {
+      position: absolute;
+      bottom: 18px;
+      width: 12px;
+      height: 52px;
+      border-radius: 999px 999px 6px 6px;
+      background: linear-gradient(180deg, #fff5fb 0%, #ffb0cc 55%, #ff6b9a 100%);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+      transform: translateX(-50%);
+      animation: candle-bob 3.8s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cake-flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 45% 45%;
+      background: radial-gradient(circle at 50% 30%, #fffdeb 0%, #ffe49f 60%, #ffb347 100%);
+      transform: translateX(-50%);
+      box-shadow: 0 0 16px rgba(255, 210, 102, 0.95);
+      animation: flame-flicker 1.4s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .cake-sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, rgba(255,255,255,0.6) 65%, transparent 100%);
+      opacity: 0;
+      animation: sparkle-rise 3s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .confetti-dot {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+    }
+
+    @keyframes candle-bob {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    @keyframes flame-flicker {
+      0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.9;
+      }
+      40% {
+        transform: translateX(calc(-50% + 1px)) scale(1.05);
+        opacity: 1;
+      }
+      70% {
+        transform: translateX(calc(-50% - 1px)) scale(0.92);
+        opacity: 0.85;
+      }
+    }
+
+    @keyframes sparkle-rise {
+      0% {
+        transform: translate(-50%, 12px) scale(0.6);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translate(-50%, -36px) scale(1.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="card">
+    <div class="glow"></div>
+    <header>
+      <div class="badge">
+        <span class="icon">🎂</span>
+        <span>Birthday note, not corporate email.</span>
+      </div>
+      <h1>
+        Happy Birthday,
+        <span class="name">Xin</span>
+        <span>🎉</span>
+      </h1>
+      <div class="subtitle">
+        This is a tiny page for the human who:
+        occasionally bullies colleagues, somehow
+        still makes the room more fun, and
+        (for reasons unknown) gets trusted with toddlers.
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- left -->
+      <section class="section">
+        <div class="section-title">Three things worth saying out loud</div>
+        <div class="list">
+          <div>
+            <span class="bullet">1</span>
+            You make chaotic days lighter. Even when you roast people,
+            there’s always a sense that you’ve got their back.
+          </div>
+          <div>
+            <span class="bullet">2</span>
+            You speak up early and plainly—especially when something feels unfair or inefficient. That clarity is rare and genuinely useful.
+          </div>
+          <div>
+            <span class="bullet">3</span>
+            You care more than you admit.
+            It shows in small, quiet details you probably think no one notices.
+          </div>
+        </div>
+        <div class="tagline">
+          Consider this page a receipt: someone at work is quietly very glad you exist in this timeline.
+        </div>
+      </section>
+
+      <!-- right -->
+      <section class="section">
+        <div class="section-title">Micro-moments I actually remember</div>
+        <div class="list">
+          <div>
+            <span class="bullet">★</span>
+            That time you swatted a bug off my back first, explained later.
+            Questionable method. Effective. On brand.
+          </div>
+          <div>
+            <span class="bullet">★</span>
+            The random “你还好吗?” check-ins — quick, but you picked the right moments.
+          </div>
+          <div>
+            <span class="bullet">★</span>
+            That lemon chicken you made, the protein powder you unexpectedly handed me,
+            and the fried rice you cooked for the dinner but brought to the centre under my name —
+            yes, I remember all of that.
+          </div>
+        </div>
+        <div class="quote">
+          “May your new year come with less chaos, more good jianbing guozi, and colleagues
+          who deserve your jokes.”
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="pill">
+        <span>From </span> <span>·</span> <span>Jaime He</span>
+      </div>
+      <div>Happy birthday. That’s it. No big speech.</div>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // create small birthday-cake candles + glowing sparkles
+  (function () {
+    const card = document.querySelector(".card");
+    if (!card) return;
+
+    const candleCount = 5;
+    const spread = 180; // px around the center
+
+    for (let i = 0; i < candleCount; i++) {
+      const candle = document.createElement("div");
+      candle.className = "cake-candle";
+      const offset = -spread / 2 + (spread / (candleCount - 1 || 1)) * i;
+      candle.style.left = `calc(50% + ${offset}px)`;
+      candle.style.setProperty("--delay", `${Math.random() * 1.4}s`);
+
+      const flame = document.createElement("span");
+      flame.className = "cake-flame";
+      candle.appendChild(flame);
+
+      card.appendChild(candle);
+    }
+
+    const spawnSparkle = () => {
+      const sparkle = document.createElement("div");
+      sparkle.className = "cake-sparkle";
+      const offset = (Math.random() - 0.5) * (spread + 60);
+      sparkle.style.left = `calc(50% + ${offset}px)`;
+      sparkle.style.bottom = `${70 + Math.random() * 26}px`;
+      const duration = 2200 + Math.random() * 1600;
+      sparkle.style.animationDuration = `${duration}ms`;
+      card.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), duration);
+    };
+
+    const initial = 14;
+    for (let i = 0; i < initial; i++) {
+      setTimeout(spawnSparkle, i * 150);
+    }
+    setInterval(spawnSparkle, 400);
+
+    const spawnConfetti = () => {
+      const colors = ["#fde68a","#bfdbfe","#fca5a5","#bbf7d0","#fed7e2"];
+      const count = 70;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("div");
+        dot.className = "confetti-dot";
+        const size = 3 + Math.random() * 4;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.left = `${Math.random() * 100}vw`;
+        dot.style.top = `-10px`;
+        document.body.appendChild(dot);
+
+        const delay = Math.random() * 900;
+        const duration = 1600 + Math.random() * 1400;
+
+        setTimeout(() => {
+          dot.style.transition = `transform ${duration}ms cubic-bezier(.15,.7,.3,1), opacity 260ms`;
+          dot.style.opacity = 1;
+          dot.style.transform =
+            `translate3d(${(Math.random() - 0.5) * 80}px, ${window.innerHeight + 40}px, 0)`;
+        }, delay);
+
+        setTimeout(() => { dot.style.opacity = 0; }, delay + duration - 260);
+        setTimeout(() => { dot.remove(); }, delay + duration + 300);
+      }
+    };
+
+    spawnConfetti();
+  })();
+</script>
+
+</body>
+</html>
